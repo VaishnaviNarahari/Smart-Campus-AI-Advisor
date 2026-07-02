@@ -1,0 +1,60 @@
+{
+  "2023": {
+    "CSE": {
+      "JNTU Hyderabad": 15000,
+      "Osmania University": 20000,
+      "CBIT Hyderabad": 18000,
+      "Vasavi College of Engineering": 22000,
+      "MVSR Engineering College": 25000
+    },
+    "AIML": {
+      "JNTU Hyderabad": 16000,
+      "Osmania University": 21000,
+      "CBIT Hyderabad": 19000,
+      "Vasavi College of Engineering": 23000,
+      "MVSR Engineering College": 26000
+    },
+    "IT": {
+      "JNTU Hyderabad": 15500,
+      "Osmania University": 20500,
+      "CBIT Hyderabad": 18500,
+      "Vasavi College of Engineering": 22500,
+      "MVSR Engineering College": 25500
+    },
+    "ECE": {
+      "JNTU Hyderabad": 16000,
+      "Osmania University": 21000,
+      "CBIT Hyderabad": 19000,
+      "Vasavi College of Engineering": 23000,
+      "MVSR Engineering College": 26000
+    },
+    "EEE": {
+      "JNTU Hyderabad": 17000,
+      "Osmania University": 22000,
+      "CBIT Hyderabad": 20000,
+      "Vasavi College of Engineering": 24000,
+      "MVSR Engineering College": 27000
+    },
+    "Mechanical": {
+      "JNTU Hyderabad": 18000,
+      "Osmania University": 23000,
+      "CBIT Hyderabad": 21000,
+      "Vasavi College of Engineering": 25000,
+      "MVSR Engineering College": 28000
+    },
+    "Civil": {
+      "JNTU Hyderabad": 22000,
+      "Osmania University": 25000,
+      "CBIT Hyderabad": 24000,
+      "Vasavi College of Engineering": 27000,
+      "MVSR Engineering College": 30000
+    },
+    "Chemical": {
+      "JNTU Hyderabad": 24000,
+      "Osmania University": 27000,
+      "CBIT Hyderabad": 26000,
+      "Vasavi College of Engineering": 29000,
+      "MVSR Engineering College": 32000
+    }
+  }
+}

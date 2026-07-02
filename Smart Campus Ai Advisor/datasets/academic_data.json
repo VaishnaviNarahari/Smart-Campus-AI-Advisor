@@ -1,0 +1,307 @@
+{
+  "college_timetables": {
+    "CSE": {
+      "1st Year": {
+        "Monday": ["Mathematics 9-10", "Physics 10-11", "Chemistry 11-12", "English 1-2"],
+        "Tuesday": ["Physics 9-10", "Chemistry 10-11", "Mathematics 11-12", "Programming 1-2"],
+        "Wednesday": ["Chemistry 9-10", "English 10-11", "Mathematics 11-12", "Physics 1-2"],
+        "Thursday": ["English 9-10", "Mathematics 10-11", "Physics 11-12", "Chemistry 1-2"],
+        "Friday": ["Programming 9-10", "Lab Work 10-12", "Revision 1-2"]
+      },
+      "2nd Year": {
+        "Monday": ["Data Structures 9-10", "Discrete Math 10-11", "COA 11-12", "DBMS 1-2"],
+        "Tuesday": ["Discrete Math 9-10", "COA 10-11", "Data Structures 11-12", "Algorithms 1-2"],
+        "Wednesday": ["DBMS 9-10", "Algorithms 10-11", "Data Structures 11-12", "COA 1-2"],
+        "Thursday": ["Algorithms 9-10", "Data Structures 10-11", "DBMS 11-12", "Discrete Math 1-2"],
+        "Friday": ["Lab Work 9-12", "Project Work 1-2"]
+      },
+      "3rd Year": {
+        "Monday": ["OS 9-10", "Networks 10-11", "Software Eng 11-12", "AI 1-2"],
+        "Tuesday": ["Networks 9-10", "Software Eng 10-11", "OS 11-12", "ML 1-2"],
+        "Wednesday": ["AI 9-10", "ML 10-11", "Networks 11-12", "Software Eng 1-2"],
+        "Thursday": ["ML 9-10", "OS 10-11", "AI 11-12", "Networks 1-2"],
+        "Friday": ["Lab Work 9-12", "Internship 1-2"]
+      },
+      "4th Year": {
+        "Monday": ["Cloud Computing 9-10", "Security 10-11", "Project 11-12", "Elective 1-2"],
+        "Tuesday": ["Security 9-10", "Elective 10-11", "Cloud Computing 11-12", "Project 1-2"],
+        "Wednesday": ["Project 9-10", "Cloud Computing 10-11", "Security 11-12", "Elective 1-2"],
+        "Thursday": ["Elective 9-10", "Project 10-11", "Security 11-12", "Cloud Computing 1-2"],
+        "Friday": ["Final Project 9-12", "Placement Prep 1-2"]
+      }
+    },
+    "AIML": {
+      "1st Year": {
+        "Monday": ["Mathematics 9-10", "Physics 10-11", "Chemistry 11-12", "English 1-2"],
+        "Tuesday": ["Physics 9-10", "Chemistry 10-11", "Mathematics 11-12", "Python 1-2"],
+        "Wednesday": ["Chemistry 9-10", "English 10-11", "Mathematics 11-12", "Physics 1-2"],
+        "Thursday": ["English 9-10", "Mathematics 10-11", "Physics 11-12", "Chemistry 1-2"],
+        "Friday": ["Python 9-10", "Lab Work 10-12", "Revision 1-2"]
+      },
+      "2nd Year": {
+        "Monday": ["Statistics 9-10", "Linear Algebra 10-11", "Data Mining 11-12", "ML Basics 1-2"],
+        "Tuesday": ["Linear Algebra 9-10", "Data Mining 10-11", "Statistics 11-12", "Deep Learning 1-2"],
+        "Wednesday": ["ML Basics 9-10", "Deep Learning 10-11", "Linear Algebra 11-12", "Data Mining 1-2"],
+        "Thursday": ["Deep Learning 9-10", "Statistics 10-11", "ML Basics 11-12", "Linear Algebra 1-2"],
+        "Friday": ["Lab Work 9-12", "Project Work 1-2"]
+      },
+      "3rd Year": {
+        "Monday": ["NLP 9-10", "Computer Vision 10-11", "Big Data 11-12", "AI Ethics 1-2"],
+        "Tuesday": ["Computer Vision 9-10", "Big Data 10-11", "NLP 11-12", "Reinforcement Learning 1-2"],
+        "Wednesday": ["AI Ethics 9-10", "Reinforcement Learning 10-11", "Computer Vision 11-12", "Big Data 1-2"],
+        "Thursday": ["Reinforcement Learning 9-10", "NLP 10-11", "AI Ethics 11-12", "Computer Vision 1-2"],
+        "Friday": ["Lab Work 9-12", "Internship 1-2"]
+      },
+      "4th Year": {
+        "Monday": ["Advanced AI 9-10", "IoT Integration 10-11", "Project 11-12", "Elective 1-2"],
+        "Tuesday": ["IoT Integration 9-10", "Elective 10-11", "Advanced AI 11-12", "Project 1-2"],
+        "Wednesday": ["Project 9-10", "Advanced AI 10-11", "IoT Integration 11-12", "Elective 1-2"],
+        "Thursday": ["Elective 9-10", "Project 10-11", "IoT Integration 11-12", "Advanced AI 1-2"],
+        "Friday": ["Final Project 9-12", "Placement Prep 1-2"]
+      }
+    },
+    "IT": {
+      "1st Year": {
+        "Monday": ["Mathematics 9-10", "Physics 10-11", "Chemistry 11-12", "English 1-2"],
+        "Tuesday": ["Physics 9-10", "Chemistry 10-11", "Mathematics 11-12", "Web Dev 1-2"],
+        "Wednesday": ["Chemistry 9-10", "English 10-11", "Mathematics 11-12", "Physics 1-2"],
+        "Thursday": ["English 9-10", "Mathematics 10-11", "Physics 11-12", "Chemistry 1-2"],
+        "Friday": ["Web Dev 9-10", "Lab Work 10-12", "Revision 1-2"]
+      },
+      "2nd Year": {
+        "Monday": ["Data Structures 9-10", "Discrete Math 10-11", "DBMS 11-12", "Java 1-2"],
+        "Tuesday": ["Discrete Math 9-10", "DBMS 10-11", "Data Structures 11-12", "Web Technologies 1-2"],
+        "Wednesday": ["Java 9-10", "Web Technologies 10-11", "Discrete Math 11-12", "DBMS 1-2"],
+        "Thursday": ["Web Technologies 9-10", "Data Structures 10-11", "Java 11-12", "Discrete Math 1-2"],
+        "Friday": ["Lab Work 9-12", "Project Work 1-2"]
+      },
+      "3rd Year": {
+        "Monday": ["OS 9-10", "Networks 10-11", "Software Eng 11-12", "Mobile Dev 1-2"],
+        "Tuesday": ["Networks 9-10", "Software Eng 10-11", "OS 11-12", "Cloud Computing 1-2"],
+        "Wednesday": ["Mobile Dev 9-10", "Cloud Computing 10-11", "Networks 11-12", "Software Eng 1-2"],
+        "Thursday": ["Cloud Computing 9-10", "OS 10-11", "Mobile Dev 11-12", "Networks 1-2"],
+        "Friday": ["Lab Work 9-12", "Internship 1-2"]
+      },
+      "4th Year": {
+        "Monday": ["Cyber Security 9-10", "DevOps 10-11", "Project 11-12", "Elective 1-2"],
+        "Tuesday": ["DevOps 9-10", "Elective 10-11", "Cyber Security 11-12", "Project 1-2"],
+        "Wednesday": ["Project 9-10", "Cyber Security 10-11", "DevOps 11-12", "Elective 1-2"],
+        "Thursday": ["Elective 9-10", "Project 10-11", "DevOps 11-12", "Cyber Security 1-2"],
+        "Friday": ["Final Project 9-12", "Placement Prep 1-2"]
+      }
+    },
+    "ECE": {
+      "1st Year": {
+        "Monday": ["Mathematics 9-10", "Physics 10-11", "Chemistry 11-12", "English 1-2"],
+        "Tuesday": ["Physics 9-10", "Chemistry 10-11", "Mathematics 11-12", "Basic Electronics 1-2"],
+        "Wednesday": ["Chemistry 9-10", "English 10-11", "Mathematics 11-12", "Physics 1-2"],
+        "Thursday": ["English 9-10", "Mathematics 10-11", "Physics 11-12", "Chemistry 1-2"],
+        "Friday": ["Basic Electronics 9-10", "Lab Work 10-12", "Revision 1-2"]
+      },
+      "2nd Year": {
+        "Monday": ["Analog Circuits 9-10", "Digital Systems 10-11", "Signals 11-12", "Control Systems 1-2"],
+        "Tuesday": ["Digital Systems 9-10", "Signals 10-11", "Analog Circuits 11-12", "Microprocessors 1-2"],
+        "Wednesday": ["Control Systems 9-10", "Microprocessors 10-11", "Digital Systems 11-12", "Signals 1-2"],
+        "Thursday": ["Microprocessors 9-10", "Analog Circuits 10-11", "Control Systems 11-12", "Digital Systems 1-2"],
+        "Friday": ["Lab Work 9-12", "Project Work 1-2"]
+      },
+      "3rd Year": {
+        "Monday": ["Communication 9-10", "VLSI 10-11", "Embedded 11-12", "Power Systems 1-2"],
+        "Tuesday": ["VLSI 9-10", "Embedded 10-11", "Communication 11-12", "Antennas 1-2"],
+        "Wednesday": ["Power Systems 9-10", "Antennas 10-11", "VLSI 11-12", "Embedded 1-2"],
+        "Thursday": ["Antennas 9-10", "Communication 10-11", "Power Systems 11-12", "VLSI 1-2"],
+        "Friday": ["Lab Work 9-12", "Internship 1-2"]
+      },
+      "4th Year": {
+        "Monday": ["Wireless Comm 9-10", "IoT 10-11", "Project 11-12", "Elective 1-2"],
+        "Tuesday": ["IoT 9-10", "Elective 10-11", "Wireless Comm 11-12", "Project 1-2"],
+        "Wednesday": ["Project 9-10", "Wireless Comm 10-11", "IoT 11-12", "Elective 1-2"],
+        "Thursday": ["Elective 9-10", "Project 10-11", "IoT 11-12", "Wireless Comm 1-2"],
+        "Friday": ["Final Project 9-12", "Placement Prep 1-2"]
+      }
+    },
+    "EEE": {
+      "1st Year": {
+        "Monday": ["Mathematics 9-10", "Physics 10-11", "Chemistry 11-12", "English 1-2"],
+        "Tuesday": ["Physics 9-10", "Chemistry 10-11", "Mathematics 11-12", "Electrical Basics 1-2"],
+        "Wednesday": ["Chemistry 9-10", "English 10-11", "Mathematics 11-12", "Physics 1-2"],
+        "Thursday": ["English 9-10", "Mathematics 10-11", "Physics 11-12", "Chemistry 1-2"],
+        "Friday": ["Electrical Basics 9-10", "Lab Work 10-12", "Revision 1-2"]
+      },
+      "2nd Year": {
+        "Monday": ["Circuits 9-10", "Machines 10-11", "Power Systems 11-12", "Control Systems 1-2"],
+        "Tuesday": ["Machines 9-10", "Power Systems 10-11", "Circuits 11-12", "Electronics 1-2"],
+        "Wednesday": ["Control Systems 9-10", "Electronics 10-11", "Machines 11-12", "Power Systems 1-2"],
+        "Thursday": ["Electronics 9-10", "Circuits 10-11", "Control Systems 11-12", "Machines 1-2"],
+        "Friday": ["Lab Work 9-12", "Project Work 1-2"]
+      },
+      "3rd Year": {
+        "Monday": ["Power Electronics 9-10", "Renewable Energy 10-11", "High Voltage 11-12", "Industrial Automation 1-2"],
+        "Tuesday": ["Renewable Energy 9-10", "High Voltage 10-11", "Power Electronics 11-12", "Smart Grids 1-2"],
+        "Wednesday": ["Industrial Automation 9-10", "Smart Grids 10-11", "Renewable Energy 11-12", "High Voltage 1-2"],
+        "Thursday": ["Smart Grids 9-10", "Power Electronics 10-11", "Industrial Automation 11-12", "Renewable Energy 1-2"],
+        "Friday": ["Lab Work 9-12", "Internship 1-2"]
+      },
+      "4th Year": {
+        "Monday": ["Advanced Power 9-10", "Electrical Design 10-11", "Project 11-12", "Elective 1-2"],
+        "Tuesday": ["Electrical Design 9-10", "Elective 10-11", "Advanced Power 11-12", "Project 1-2"],
+        "Wednesday": ["Project 9-10", "Advanced Power 10-11", "Electrical Design 11-12", "Elective 1-2"],
+        "Thursday": ["Elective 9-10", "Project 10-11", "Electrical Design 11-12", "Advanced Power 1-2"],
+        "Friday": ["Final Project 9-12", "Placement Prep 1-2"]
+      }
+    },
+    "Mechanical": {
+      "1st Year": {
+        "Monday": ["Mathematics 9-10", "Physics 10-11", "Chemistry 11-12", "English 1-2"],
+        "Tuesday": ["Physics 9-10", "Chemistry 10-11", "Mathematics 11-12", "Engineering Drawing 1-2"],
+        "Wednesday": ["Chemistry 9-10", "English 10-11", "Mathematics 11-12", "Physics 1-2"],
+        "Thursday": ["English 9-10", "Mathematics 10-11", "Physics 11-12", "Chemistry 1-2"],
+        "Friday": ["Engineering Drawing 9-10", "Workshop 10-12", "Revision 1-2"]
+      },
+      "2nd Year": {
+        "Monday": ["Thermodynamics 9-10", "Fluid Mechanics 10-11", "Strength of Materials 11-12", "Manufacturing 1-2"],
+        "Tuesday": ["Fluid Mechanics 9-10", "Strength of Materials 10-11", "Thermodynamics 11-12", "Heat Transfer 1-2"],
+        "Wednesday": ["Manufacturing 9-10", "Heat Transfer 10-11", "Fluid Mechanics 11-12", "Strength of Materials 1-2"],
+        "Thursday": ["Heat Transfer 9-10", "Thermodynamics 10-11", "Manufacturing 11-12", "Fluid Mechanics 1-2"],
+        "Friday": ["Lab Work 9-12", "Project Work 1-2"]
+      },
+      "3rd Year": {
+        "Monday": ["Design of Machines 9-10", "Dynamics 10-11", "CAD/CAM 11-12", "Automotive 1-2"],
+        "Tuesday": ["Dynamics 9-10", "CAD/CAM 10-11", "Design of Machines 11-12", "Robotics 1-2"],
+        "Wednesday": ["Automotive 9-10", "Robotics 10-11", "Dynamics 11-12", "CAD/CAM 1-2"],
+        "Thursday": ["Robotics 9-10", "Design of Machines 10-11", "Automotive 11-12", "Dynamics 1-2"],
+        "Friday": ["Lab Work 9-12", "Internship 1-2"]
+      },
+      "4th Year": {
+        "Monday": ["Advanced Manufacturing 9-10", "Mechatronics 10-11", "Project 11-12", "Elective 1-2"],
+        "Tuesday": ["Mechatronics 9-10", "Elective 10-11", "Advanced Manufacturing 11-12", "Project 1-2"],
+        "Wednesday": ["Project 9-10", "Advanced Manufacturing 10-11", "Mechatronics 11-12", "Elective 1-2"],
+        "Thursday": ["Elective 9-10", "Project 10-11", "Mechatronics 11-12", "Advanced Manufacturing 1-2"],
+        "Friday": ["Final Project 9-12", "Placement Prep 1-2"]
+      }
+    },
+    "Civil": {
+      "1st Year": {
+        "Monday": ["Mathematics 9-10", "Physics 10-11", "Chemistry 11-12", "English 1-2"],
+        "Tuesday": ["Physics 9-10", "Chemistry 10-11", "Mathematics 11-12", "Surveying 1-2"],
+        "Wednesday": ["Chemistry 9-10", "English 10-11", "Mathematics 11-12", "Physics 1-2"],
+        "Thursday": ["English 9-10", "Mathematics 10-11", "Physics 11-12", "Chemistry 1-2"],
+        "Friday": ["Surveying 9-10", "Lab Work 10-12", "Revision 1-2"]
+      },
+      "2nd Year": {
+        "Monday": ["Structural Analysis 9-10", "Geotechnical 10-11", "Transportation 11-12", "Water Resources 1-2"],
+        "Tuesday": ["Geotechnical 9-10", "Transportation 10-11", "Structural Analysis 11-12", "Environmental Eng 1-2"],
+        "Wednesday": ["Water Resources 9-10", "Environmental Eng 10-11", "Geotechnical 11-12", "Transportation 1-2"],
+        "Thursday": ["Environmental Eng 9-10", "Structural Analysis 10-11", "Water Resources 11-12", "Geotechnical 1-2"],
+        "Friday": ["Lab Work 9-12", "Project Work 1-2"]
+      },
+      "3rd Year": {
+        "Monday": ["Concrete Technology 9-10", "Steel Structures 10-11", "Highway Eng 11-12", "Construction Management 1-2"],
+        "Tuesday": ["Steel Structures 9-10", "Highway Eng 10-11", "Concrete Technology 11-12", "Earthquake Eng 1-2"],
+        "Wednesday": ["Construction Management 9-10", "Earthquake Eng 10-11", "Steel Structures 11-12", "Highway Eng 1-2"],
+        "Thursday": ["Earthquake Eng 9-10", "Concrete Technology 10-11", "Construction Management 11-12", "Steel Structures 1-2"],
+        "Friday": ["Lab Work 9-12", "Internship 1-2"]
+      },
+      "4th Year": {
+        "Monday": ["Advanced Structures 9-10", "Urban Planning 10-11", "Project 11-12", "Elective 1-2"],
+        "Tuesday": ["Urban Planning 9-10", "Elective 10-11", "Advanced Structures 11-12", "Project 1-2"],
+        "Wednesday": ["Project 9-10", "Advanced Structures 10-11", "Urban Planning 11-12", "Elective 1-2"],
+        "Thursday": ["Elective 9-10", "Project 10-11", "Urban Planning 11-12", "Advanced Structures 1-2"],
+        "Friday": ["Final Project 9-12", "Placement Prep 1-2"]
+      }
+    },
+    "Chemical": {
+      "1st Year": {
+        "Monday": ["Mathematics 9-10", "Physics 10-11", "Chemistry 11-12", "English 1-2"],
+        "Tuesday": ["Physics 9-10", "Chemistry 10-11", "Mathematics 11-12", "Organic Chemistry 1-2"],
+        "Wednesday": ["Chemistry 9-10", "English 10-11", "Mathematics 11-12", "Physics 1-2"],
+        "Thursday": ["English 9-10", "Mathematics 10-11", "Physics 11-12", "Chemistry 1-2"],
+        "Friday": ["Organic Chemistry 9-10", "Lab Work 10-12", "Revision 1-2"]
+      },
+      "2nd Year": {
+        "Monday": ["Process Calculations 9-10", "Thermodynamics 10-11", "Mass Transfer 11-12", "Heat Transfer 1-2"],
+        "Tuesday": ["Thermodynamics 9-10", "Mass Transfer 10-11", "Process Calculations 11-12", "Reaction Engineering 1-2"],
+        "Wednesday": ["Heat Transfer 9-10", "Reaction Engineering 10-11", "Thermodynamics 11-12", "Mass Transfer 1-2"],
+        "Thursday": ["Reaction Engineering 9-10", "Process Calculations 10-11", "Heat Transfer 11-12", "Thermodynamics 1-2"],
+        "Friday": ["Lab Work 9-12", "Project Work 1-2"]
+      },
+      "3rd Year": {
+        "Monday": ["Process Control 9-10", "Petrochemicals 10-11", "Biochemical Eng 11-12", "Polymer Science 1-2"],
+        "Tuesday": ["Petrochemicals 9-10", "Biochemical Eng 10-11", "Process Control 11-12", "Environmental Chem 1-2"],
+        "Wednesday": ["Polymer Science 9-10", "Environmental Chem 10-11", "Petrochemicals 11-12", "Biochemical Eng 1-2"],
+        "Thursday": ["Environmental Chem 9-10", "Process Control 10-11", "Polymer Science 11-12", "Petrochemicals 1-2"],
+        "Friday": ["Lab Work 9-12", "Internship 1-2"]
+      },
+      "4th Year": {
+        "Monday": ["Advanced Processes 9-10", "Plant Design 10-11", "Project 11-12", "Elective 1-2"],
+        "Tuesday": ["Plant Design 9-10", "Elective 10-11", "Advanced Processes 11-12", "Project 1-2"],
+        "Wednesday": ["Project 9-10", "Advanced Processes 10-11", "Plant Design 11-12", "Elective 1-2"],
+        "Thursday": ["Elective 9-10", "Project 10-11", "Plant Design 11-12", "Advanced Processes 1-2"],
+        "Friday": ["Final Project 9-12", "Placement Prep 1-2"]
+      }
+    }
+  },
+  "branch_info": {
+    "CSE": {
+      "syllabus": ["Data Structures", "Algorithms", "Database Systems", "Operating Systems", "Computer Networks"],
+      "notes": "CSE focuses on programming, software design, and computer systems.",
+      "resources": ["Introduction to Algorithms by Cormen", "Operating Systems Concepts", "GeeksforGeeks tutorials"]
+    },
+    "AIML": {
+      "syllabus": ["Machine Learning", "Deep Learning", "Python", "Data Mining", "Statistics for AI"],
+      "notes": "AIML focuses on artificial intelligence, machine learning models, and data-driven systems.",
+      "resources": ["Hands-On Machine Learning with Scikit-Learn", "Deep Learning by Goodfellow", "Kaggle courses"]
+    },
+    "IT": {
+      "syllabus": ["Web Technologies", "Database Management", "Software Engineering", "Information Security", "Network Technologies"],
+      "notes": "IT focuses on software development, information systems, and network management.",
+      "resources": ["Head First HTML and CSS", "Database System Concepts", "IT Pro tutorials"]
+    },
+    "ECE": {
+      "syllabus": ["Analog Circuits", "Digital Systems", "Signals and Systems", "Microprocessors", "Communication Systems"],
+      "notes": "ECE covers electronics, communication, and signal processing topics.",
+      "resources": ["Microelectronic Circuits by Sedra/Smith", "Communication Systems by Haykin", "Electronics tutorials"]
+    },
+    "EEE": {
+      "syllabus": ["Circuit Theory", "Power Systems", "Control Systems", "Electrical Machines", "Power Electronics"],
+      "notes": "EEE focuses on power generation, electrical machines, and industrial electronics.",
+      "resources": ["Electrical Machines by P.S. Bhimbra", "Power Systems by C.L. Wadhwa", "EDX electrical engineering courses"]
+    },
+    "Mechanical": {
+      "syllabus": ["Thermodynamics", "Fluid Mechanics", "Strength of Materials", "Manufacturing Processes", "Machine Design"],
+      "notes": "Mechanical engineering covers design, production, and thermofluids.",
+      "resources": ["A Textbook of Strength of Materials", "Fundamentals of Thermodynamics", "NPTEL mechanical lectures"]
+    },
+    "Civil": {
+      "syllabus": ["Structural Analysis", "Geotechnical Engineering", "Transportation Engineering", "Environmental Engineering", "Construction Management"],
+      "notes": "Civil engineering focuses on infrastructure, construction, and environmental systems.",
+      "resources": ["Reinforced Concrete Design", "Geotechnical Engineering by Das", "Civil engineering tutorials"]
+    },
+    "Chemical": {
+      "syllabus": ["Process Calculations", "Thermodynamics", "Heat and Mass Transfer", "Reaction Engineering", "Chemical Plant Design"],
+      "notes": "Chemical engineering focuses on process industries, transport phenomena, and reaction systems.",
+      "resources": ["Perry's Chemical Engineers' Handbook", "Transport Processes and Separation Process Principles", "Chemical engineering lectures"]
+    }
+  },
+  "subjects": {
+    "Mathematics": {
+      "syllabus": ["Calculus", "Linear Algebra", "Differential Equations", "Statistics"],
+      "notes": "Focus on engineering applications of mathematics.",
+      "resources": ["Higher Engineering Mathematics by B.S. Grewal", "Online courses on Coursera"]
+    },
+    "Physics": {
+      "syllabus": ["Mechanics", "Thermodynamics", "Electricity", "Optics"],
+      "notes": "Understand physical principles for engineering.",
+      "resources": ["University Physics", "Khan Academy Physics"]
+    },
+    "Chemistry": {
+      "syllabus": ["Organic Chemistry", "Inorganic Chemistry", "Physical Chemistry"],
+      "notes": "Basic chemistry for engineering students.",
+      "resources": ["Engineering Chemistry", "Chemistry lectures on YouTube"]
+    }
+  },
+  "exams": {
+    "Mid-semester": "March 15, 2024",
+    "End-semester": "May 30, 2024"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "coding": ["CSE", "IT", "AIML"],
+  "electronics": ["ECE", "EEE"],
+  "mechanical": ["Mechanical"],
+  "biology": ["Chemical"],
+  "physics": ["ECE", "Mechanical"],
+  "chemistry": ["Chemical"],
+  "math": ["CSE", "IT", "AIML"],
+  "design": ["Civil", "Mechanical"],
+  "business": ["IT", "CSE"],
+  "medicine": ["Chemical"]
+}

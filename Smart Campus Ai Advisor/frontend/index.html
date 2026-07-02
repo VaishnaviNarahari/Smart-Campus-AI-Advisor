@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus AI Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Smart Campus AI Assistant</h1>
+        <button id="logout-btn">Logout</button>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="dashboard">🏠 Dashboard</button>
+        <button class="tab-btn" data-tab="academic">📚 Academic Assistant</button>
+        <button class="tab-btn" data-tab="eamcet">🎯 EAMCET Predictor</button>
+        <button class="tab-btn" data-tab="branch">🧭 Branch Recommender</button>
+    </nav>
+
+    <div id="dashboard" class="tab-content active">
+        <h2>Welcome to Smart Campus AI Assistant</h2>
+        <p>Your AI-powered guide for EAMCET college admissions and academic assistance.</p>
+        <div class="stats">
+            <div class="stat-card">
+                <h3>EAMCET Colleges</h3>
+                <p>5+ top colleges</p>
+            </div>
+            <div class="stat-card">
+                <h3>Engineering Branches</h3>
+                <p>5 branches</p>
+            </div>
+            <div class="stat-card">
+                <h3>Academic Resources</h3>
+                <p>Timetables & Notes</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="academic" class="tab-content">
+        <h2>Academic Assistant</h2>
+        <div id="chat-area"></div>
+        <input type="text" id="chat-input" placeholder="Ask academic questions or 'CSE 2nd year timetable'...">
+        <button id="send-btn">Send</button>
+    </div>
+
+    <div id="eamcet" class="tab-content">
+        <h2>EAMCET Predictor</h2>
+        <form id="rank-form">
+            <label>EAMCET Rank: <input type="number" id="rank-input" required></label>
+            <label>Age: <input type="number" id="age-input" required min="15" max="30"></label>
+            <label>Gender:
+                <select id="gender-input">
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </label>
+            <label>Family Income (INR): <input type="number" id="income-input" required></label>
+            <label>Category:
+                <select id="category-input">
+                    <option>OC</option>
+                    <option>BC</option>
+                    <option>SC</option>
+                    <option>ST</option>
+                </select>
+            </label>
+            <button type="submit">Predict Colleges & Branches</button>
+        </form>
+        <div id="prediction-results"></div>
+    </div>
+
+    <div id="branch" class="tab-content">
+        <h2>Branch Recommender</h2>
+        <form id="interest-form">
+            <label>Interests (comma-separated): <input type="text" id="interests-input" placeholder="e.g., coding, electronics" required></label>
+            <button type="submit">Get Recommendations</button>
+        </form>
+        <div id="recommendation-results"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Smart Campus AI Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Admin Panel</h1>
+        <button id="logout-btn">Logout</button>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="upload">📤 File Upload</button>
+        <button class="tab-btn" data-tab="knowledge">🗂️ Knowledge Base</button>
+        <button class="tab-btn" data-tab="analytics">📊 Analytics</button>
+    </nav>
+
+    <div id="upload" class="tab-content active">
+        <h2>File Upload</h2>
+        <p>Upload JSON files to update datasets, or upload PDF files for syllabus, notes, and resources.</p>
+        <form id="upload-form" enctype="multipart/form-data">
+            <input type="file" id="file-input" accept=".json,.pdf" required>
+            <button type="submit">Upload</button>
+        </form>
+        <p id="upload-message"></p>
+        <p>For PDFs, use the exact filename the app expects, like <code>CSE.pdf</code> or <code>Mathematics.pdf</code>.</p>
+    </div>
+
+    <div id="knowledge" class="tab-content">
+        <h2>Knowledge Base Management</h2>
+        <div id="data-overview"></div>
+        <h3>Current Datasets</h3>
+        <ul>
+            <li><a href="/datasets/academic_data.json" target="_blank">Academic Data</a></li>
+            <li><a href="/datasets/eamcet_cutoffs.json" target="_blank">EAMCET Cutoffs</a></li>
+            <li><a href="/datasets/branch_recommendations.json" target="_blank">Branch Recommendations</a></li>
+        </ul>
+        <h3>Uploaded PDFs</h3>
+        <div id="pdf-overview"></div>
+    </div>
+
+    <div id="analytics" class="tab-content">
+        <h2>Analytics</h2>
+        <p>System usage statistics and insights.</p>
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Queries</h3>
+                <p>0 (Demo)</p>
+            </div>
+            <div class="stat-card">
+                <h3>Active Users</h3>
+                <p>2 (Admin + Student)</p>
+            </div>
+            <div class="stat-card">
+                <h3>Data Files</h3>
+                <p>3 JSON files</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
