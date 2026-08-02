@@ -1,25 +1,19 @@
-from flask import Flask, request, jsonify, send_from_directory, session, redirect, url_for, render_template_string
+from flask import Flask, request, jsonify, send_from_directory, session, redirect, Response
 from flask_cors import CORS
 import json
 import os
+import re
+from pathlib import Path
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__, static_folder='../frontend', static_url_path='')
 CORS(app)
-app.secret_key = 'smartcampus2024'  # Change in production
+app.secret_key = 'smartcampus2024'
 
-# Load datasets
-def load_data():
-    global academic_data, cutoffs, recommendations
-    base_path = os.path.dirname(__file__)
-    with open(os.path.join(base_path, '../datasets/academic_data.json')) as f:
-        academic_data = json.load(f)
-    with open(os.path.join(base_path, '../datasets/eamcet_cutoffs.json')) as f:
-        cutoffs = json.load(f)
-    with open(os.path.join(base_path, '../datasets/branch_recommendations.json')) as f:
-        recommendations = json.load(f)
-
-load_data()
+BASE_DIR = Path(__file__).resolve().parent
+DATASET_DIR = BASE_DIR.parent / 'datasets'
+PDF_DIR = BASE_DIR.parent / 'pdfs'
+USER_STORE = BASE_DIR.parent / 'users.json'
 
 ALLOWED_DATASET_UPLOADS = {
     'academic_data.json',
@@ -27,56 +21,146 @@ ALLOWED_DATASET_UPLOADS = {
     'branch_recommendations.json'
 }
 
+BRANCH_ALIASES = {
+    'cse': 'CSE',
+    'aiml': 'AIML',
+    'it': 'IT',
+    'ece': 'ECE',
+    'eee': 'EEE',
+    'mechanical': 'Mechanical',
+    'civil': 'Civil',
+    'chemical': 'Chemical'
+}
+
+YEAR_ALIASES = {
+    '1st': '1st Year',
+    'first': '1st Year',
+    '2nd': '2nd Year',
+    'second': '2nd Year',
+    '3rd': '3rd Year',
+    'third': '3rd Year',
+    '4th': '4th Year',
+    'fourth': '4th Year'
+}
+
+
+# Load datasets
+def load_data():
+    global academic_data, cutoffs, recommendations
+    with open(DATASET_DIR / 'academic_data.json', encoding='utf-8') as f:
+        academic_data = json.load(f)
+    with open(DATASET_DIR / 'eamcet_cutoffs.json', encoding='utf-8') as f:
+        cutoffs = json.load(f)
+    with open(DATASET_DIR / 'branch_recommendations.json', encoding='utf-8') as f:
+        recommendations = json.load(f)
+
+
+load_data()
+
+
+def load_users():
+    if not USER_STORE.exists():
+        return {}
+    with open(USER_STORE, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def save_users(users):
+    with open(USER_STORE, 'w', encoding='utf-8') as f:
+        json.dump(users, f, indent=2)
+
+
+def create_user_account(username, password, role, users_file=None):
+    users = load_users() if users_file is None else json.loads(users_file.read_text(encoding='utf-8')) if users_file.exists() else {}
+    if username in users:
+        return False
+    users[username] = {'password': password, 'role': role}
+    if users_file is None:
+        save_users(users)
+    else:
+        users_file.write_text(json.dumps(users, indent=2), encoding='utf-8')
+    return True
+
+
 @app.route('/')
 def index():
     if 'user' not in session:
         return send_from_directory('../frontend', 'login.html')
     if session['role'] == 'admin':
         return send_from_directory('../frontend', 'admin.html')
-    else:
-        return send_from_directory('../frontend', 'student.html')
+    return send_from_directory('../frontend', 'student.html')
+
 
 @app.route('/login', methods=['POST'])
 def login():
-    data = request.json
+    data = request.json or {}
     username = data.get('username')
     password = data.get('password')
+    mode = data.get('mode', 'login')
+    role = data.get('role', 'student')
+
     if username == 'admin' and password == 'admin':
         session['user'] = username
         session['role'] = 'admin'
         return jsonify({'success': True, 'role': 'admin'})
-    elif username == 'student' and password == 'student':
+
+    users = load_users()
+    if mode == 'signup':
+        if not username or not password:
+            return jsonify({'success': False, 'message': 'Please enter a username and password'}), 400
+        if role not in {'student', 'admin'}:
+            return jsonify({'success': False, 'message': 'Invalid role selected'}), 400
+        if create_user_account(username, password, role):
+            session['user'] = username
+            session['role'] = role
+            return jsonify({'success': True, 'role': role, 'message': 'Account created successfully'})
+        return jsonify({'success': False, 'message': 'Username already exists'})
+
+    if username in users and users[username].get('password') == password:
         session['user'] = username
-        session['role'] = 'student'
-        return jsonify({'success': True, 'role': 'student'})
+        session['role'] = users[username].get('role', 'student')
+        return jsonify({'success': True, 'role': session['role']})
+
     return jsonify({'success': False, 'message': 'Invalid credentials'})
+
 
 @app.route('/logout')
 def logout():
     session.clear()
     return redirect('/')
 
+
 @app.route('/datasets/<filename>')
 def get_dataset(filename):
     if 'user' not in session or session['role'] != 'admin':
         return jsonify({'error': 'Unauthorized'}), 403
-    return send_from_directory('../datasets', filename)
+    return send_from_directory(str(DATASET_DIR), filename)
+
 
 @app.route('/pdf-list')
 def list_pdfs():
-    if 'user' not in session or session['role'] != 'admin':
-        return jsonify({'error': 'Unauthorized'}), 403
-
-    base_path = os.path.dirname(__file__)
-    pdf_dir = os.path.join(base_path, '../pdfs')
-    pdf_files = []
-
-    if os.path.isdir(pdf_dir):
-        pdf_files = sorted(
-            [name for name in os.listdir(pdf_dir) if name.lower().endswith('.pdf')]
-        )
-
+    pdf_files = sorted([name for name in os.listdir(PDF_DIR) if name.lower().endswith('.pdf')]) if PDF_DIR.exists() else []
     return jsonify({'pdfs': pdf_files})
+
+
+@app.route('/knowledge-base')
+def knowledge_base():
+    pdfs = sorted([name for name in os.listdir(PDF_DIR) if name.lower().endswith('.pdf')]) if PDF_DIR.exists() else []
+    docs = [{'name': name, 'url': f'/pdfs/{name}'} for name in pdfs]
+    return jsonify({
+        'documents': docs,
+        'datasets': [
+            {'name': 'Academic data', 'file': 'academic_data.json'},
+            {'name': 'EAMCET cutoffs', 'file': 'eamcet_cutoffs.json'},
+            {'name': 'Branch recommendations', 'file': 'branch_recommendations.json'}
+        ],
+        'summary': {
+            'pdfCount': len(docs),
+            'datasetCount': 3,
+            'branches': list(BRANCH_ALIASES.values())
+        }
+    })
+
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
@@ -91,15 +175,10 @@ def upload_file():
         return jsonify({'success': False, 'message': 'Please choose a JSON or PDF file'}), 400
 
     filename = secure_filename(file.filename)
-
-    base_path = os.path.dirname(__file__)
     if filename.endswith('.json'):
         if filename not in ALLOWED_DATASET_UPLOADS:
             allowed_files = ', '.join(sorted(ALLOWED_DATASET_UPLOADS))
-            return jsonify({
-                'success': False,
-                'message': f'Only these JSON files can be replaced: {allowed_files}'
-            }), 400
+            return jsonify({'success': False, 'message': f'Only these JSON files can be replaced: {allowed_files}'}), 400
 
         try:
             uploaded_content = file.read().decode('utf-8')
@@ -109,7 +188,7 @@ def upload_file():
         except json.JSONDecodeError as exc:
             return jsonify({'success': False, 'message': f'Invalid JSON: {exc.msg}'}), 400
 
-        dataset_path = os.path.join(base_path, '../datasets', filename)
+        dataset_path = DATASET_DIR / filename
         with open(dataset_path, 'w', encoding='utf-8') as f:
             json.dump(parsed_json, f, indent=2)
 
@@ -117,115 +196,165 @@ def upload_file():
         return jsonify({'success': True, 'message': f'{filename} uploaded successfully'})
 
     if filename.endswith('.pdf'):
-        pdf_path = os.path.join(base_path, '../pdfs', filename)
+        PDF_DIR.mkdir(parents=True, exist_ok=True)
+        pdf_path = PDF_DIR / filename
         file.save(pdf_path)
-        return jsonify({
-            'success': True,
-            'message': f'{filename} uploaded successfully. You can open it at /pdfs/{filename}'
-        })
+        return jsonify({'success': True, 'message': f'{filename} uploaded successfully. Students can now access it through the AI assistant.'})
 
     return jsonify({'success': False, 'message': 'Only JSON and PDF files are allowed'}), 400
 
+
 @app.route('/chat', methods=['POST'])
 def chat():
-    data = request.json
-    query = data.get('query', '').lower()
+    data = request.json or {}
+    query = (data.get('query') or '').strip()
     profile = data.get('profile', {})
 
-    if 'syllabus' in query or 'notes' in query or 'timetable' in query:
-        # Academic query
+    query_lower = query.lower()
+    if any(keyword in query_lower for keyword in ['syllabus', 'notes', 'timetable', 'schedule', 'exam', 'resource', 'pdf', 'study material', 'material']):
         response = handle_academic_query(query)
-    elif 'rank' in query or 'college' in query or 'admission' in query:
-        # Admission query
+    elif any(keyword in query_lower for keyword in ['rank', 'college', 'admission', 'predict']):
         response = handle_admission_query(query, profile)
     else:
-        response = "I'm sorry, I can help with academic queries or admission guidance. Please provide more details."
+        response = "I can help with academic support, timetable lookup, branch guidance, and EAMCET predictions. Try asking for a syllabus, notes, timetable, or college suggestions."
 
     return jsonify({'response': response})
 
-def handle_academic_query(query):
+
+def extract_query_context(query):
     query_lower = query.lower()
+    branch = None
+    year = None
+
+    for alias, canonical in BRANCH_ALIASES.items():
+        if alias in query_lower:
+            branch = canonical
+            break
+
+    year_match = re.search(r'(1st|2nd|3rd|4th|first|second|third|fourth)\s*(year|yr)?', query_lower)
+    if year_match:
+        year = YEAR_ALIASES.get(year_match.group(1), year_match.group(1).capitalize() + ' Year')
+
     if 'syllabus' in query_lower:
-        branch = detect_branch(query_lower)
-        if branch and branch in academic_data.get('branch_info', {}):
-            return f"Syllabus for {branch}: {', '.join(academic_data['branch_info'][branch]['syllabus'])} <br> <a href='/pdfs/{branch}.pdf' target='_blank'>Download Syllabus PDF</a>"
-        subject = 'Mathematics'  # Default, or parse
-        for subj in academic_data['subjects']:
-            if subj.lower() in query_lower:
-                subject = subj
-                break
-        return f"Syllabus for {subject}: {', '.join(academic_data['subjects'][subject]['syllabus'])} <br> <a href='/pdfs/{subject}.pdf' target='_blank'>Download Syllabus PDF</a>"
-    elif 'notes' in query_lower or 'study' in query_lower:
-        branch = detect_branch(query_lower)
-        if branch and branch in academic_data.get('branch_info', {}):
-            return academic_data['branch_info'][branch]['notes'] + f"<br> <a href='/pdfs/{branch}.pdf' target='_blank'>Download Notes PDF</a>"
-        subject = 'Mathematics'
-        for subj in academic_data['subjects']:
-            if subj.lower() in query_lower:
-                subject = subj
-                break
-        return academic_data['subjects'][subject]['notes'] + f"<br> <a href='/pdfs/{subject}.pdf' target='_blank'>Download Notes PDF</a>"
-    elif 'timetable' in query_lower or 'schedule' in query_lower:
-        # Check for branch and year
-        branch = None
-        year = None
-        branches = ['cse', 'aiml', 'it', 'ece', 'eee', 'mechanical', 'civil', 'chemical']
-        for b in branches:
-            if b in query_lower:
-                branch = b.upper() if b in ['ece', 'eee', 'aiml', 'it'] else ('CSE' if b == 'cse' else 'Mechanical' if b == 'mechanical' else 'Civil' if b == 'civil' else 'Chemical')
-                break
-        for y in ['1st', '2nd', '3rd', '4th']:
-            if y in query_lower:
-                year = y + ' Year'
-                break
-        if branch and year and branch in academic_data['college_timetables'] and year in academic_data['college_timetables'][branch]:
-            timetable = academic_data['college_timetables'][branch][year]
-            table_html = f"<h3>{branch} {year} Timetable</h3><table border='1' style='border-collapse: collapse; width: 100%;'><tr><th>Day</th><th>Schedule</th></tr>"
+        intent = 'syllabus'
+    elif any(keyword in query_lower for keyword in ['notes', 'study material', 'material']):
+        intent = 'notes'
+    elif any(keyword in query_lower for keyword in ['timetable', 'schedule', 'time table']):
+        intent = 'timetable'
+    elif 'exam' in query_lower:
+        intent = 'exam'
+    elif any(keyword in query_lower for keyword in ['resource', 'pdf', 'material', 'study']):
+        intent = 'resources'
+    else:
+        intent = 'general'
+
+    return {'branch': branch, 'year': year, 'intent': intent, 'query': query_lower}
+
+
+def get_pdf_links_for_context(context):
+    pdfs = []
+    if PDF_DIR.exists():
+        pdfs = sorted([name for name in os.listdir(PDF_DIR) if name.lower().endswith('.pdf')])
+
+    matching = []
+    for name in pdfs:
+        lowered = name.lower().replace('.pdf', '')
+        if context['branch'] and context['branch'].lower() in lowered:
+            matching.append(name)
+        elif context['intent'] in {'syllabus', 'notes', 'resources'} and any(keyword in lowered for keyword in ['syllabus', 'notes', 'resource', 'study', 'material']):
+            matching.append(name)
+        elif context['branch'] is None and any(keyword in lowered for keyword in ['cse', 'aiml', 'it', 'ece', 'eee', 'mechanical', 'civil', 'chemical']):
+            matching.append(name)
+
+    if not matching and pdfs:
+        matching = pdfs[:3]
+    return matching
+
+
+def render_pdf_links(context):
+    links = get_pdf_links_for_context(context)
+    if not links:
+        return ''
+    items = ''.join([f"<li><a href='/pdfs/{name}' target='_blank'>{name}</a></li>" for name in links])
+    return f"<div><strong>Related knowledge-base documents:</strong><ul>{items}</ul></div>"
+
+
+def handle_academic_query(query):
+    context = extract_query_context(query)
+    query_lower = context['query']
+    branch = context['branch']
+    year = context['year']
+    intent = context['intent']
+
+    if intent == 'timetable':
+        detected_branch = branch or detect_branch(query_lower)
+        detected_year = year or None
+        if detected_branch and detected_year and detected_branch in academic_data.get('college_timetables', {}) and detected_year in academic_data['college_timetables'][detected_branch]:
+            timetable = academic_data['college_timetables'][detected_branch][detected_year]
+            table_html = f"<h3>{detected_branch} {detected_year} Timetable</h3><table><tr><th>Day</th><th>Schedule</th></tr>"
             for day, subjects in timetable.items():
                 table_html += f"<tr><td>{day}</td><td>{', '.join(subjects)}</td></tr>"
-            table_html += "</table>"
-            return table_html
+            table_html += '</table>'
+            return table_html + '<br>' + render_pdf_links(context)
+        if detected_branch:
+            return f"I can help with the timetable for {detected_branch}. Please include the year such as 1st, 2nd, 3rd, or 4th to view the schedule."
+        return "Please specify the branch and year, for example: 'CSE 2nd year timetable' or 'ECE 3rd year schedule'."
+
+    if intent == 'exam':
+        return f"Exam schedule:<br>{json.dumps(academic_data.get('exams', {}), indent=2)}"
+
+    if branch and branch in academic_data.get('branch_info', {}):
+        branch_data = academic_data['branch_info'][branch]
+        if intent == 'syllabus':
+            response = f"<strong>{branch}</strong> syllabus overview:<br>{', '.join(branch_data.get('syllabus', []))}"
+        elif intent == 'notes':
+            response = f"<strong>{branch}</strong> study notes:<br>{branch_data.get('notes', 'No notes available yet.')}"
         else:
-            return "Please specify branch (CSE/AIML/IT/ECE/EEE/Mechanical/Civil/Chemical) and year (1st/2nd/3rd/4th) for timetable. E.g., 'CSE 2nd year timetable'"
-    elif 'exam' in query_lower:
-        return f"Exam Schedule:\n{json.dumps(academic_data['exams'], indent=2)}"
-    elif 'resource' in query_lower or 'resources' in query_lower:
-        branch = detect_branch(query_lower)
-        if branch and branch in academic_data.get('branch_info', {}):
-            return f"Resources for {branch}: {', '.join(academic_data['branch_info'][branch]['resources'])} <br> <a href='/pdfs/{branch}.pdf' target='_blank'>Download Resources PDF</a>"
-        subject = 'Mathematics'
-        for subj in academic_data['subjects']:
-            if subj.lower() in query_lower:
-                subject = subj
-                break
-        return f"Resources for {subject}: {', '.join(academic_data['subjects'][subject]['resources'])} <br> <a href='/pdfs/{subject}.pdf' target='_blank'>Download Resources PDF</a>"
-    return "Please specify what academic information you need (syllabus, notes, timetable with branch and year, exams, resources)."
+            response = f"<strong>{branch}</strong> resources:<br>{', '.join(branch_data.get('resources', []))}"
+        return response + '<br>' + render_pdf_links(context)
+
+    subject = 'Mathematics'
+    for subj in academic_data.get('subjects', {}):
+        if subj.lower() in query_lower:
+            subject = subj
+            break
+
+    subject_data = academic_data.get('subjects', {}).get(subject, {})
+    if intent == 'syllabus':
+        response = f"<strong>{subject}</strong> syllabus overview:<br>{', '.join(subject_data.get('syllabus', []))}"
+    elif intent == 'notes':
+        response = f"<strong>{subject}</strong> study notes:<br>{subject_data.get('notes', 'No notes available yet.')}"
+    else:
+        response = f"<strong>{subject}</strong> resources:<br>{', '.join(subject_data.get('resources', []))}"
+
+    return response + '<br>' + render_pdf_links(context)
+
 
 def detect_branch(query_lower):
-    branches = ['cse', 'aiml', 'it', 'ece', 'eee', 'mechanical', 'civil', 'chemical']
-    for b in branches:
-        if b in query_lower:
-            if b in ['cse', 'aiml', 'it', 'ece', 'eee']:
-                return b.upper()
-            return b.capitalize()
+    for alias, canonical in BRANCH_ALIASES.items():
+        if alias in query_lower:
+            return canonical
     return None
 
 
 def handle_admission_query(query, profile):
     rank = profile.get('rank')
-    if rank:
+    if rank is None:
+        rank = profile.get('rank_value')
+    if rank is not None:
         return predict_colleges(rank)
-    return "Please provide your EAMCET rank for prediction."
+    return "Please provide your EAMCET rank for a more accurate prediction."
+
 
 @app.route('/predict', methods=['POST'])
 def predict():
-    data = request.json
+    data = request.json or {}
     rank = data.get('rank')
     age = data.get('age')
     gender = data.get('gender')
     income = data.get('income')
     category = data.get('category')
-    if not rank:
+    if rank is None:
         return jsonify({'error': 'Rank required'}), 400
 
     colleges = predict_colleges(rank)
@@ -245,6 +374,7 @@ def predict():
         'scholarship': scholarship_info
     })
 
+
 def suggest_branches(rank, gender, income):
     if rank <= 10000:
         branches = ['CSE', 'AIML', 'IT', 'ECE']
@@ -261,15 +391,28 @@ def suggest_branches(rank, gender, income):
         branches.append('Civil')
     return branches
 
+
 def predict_colleges(rank):
-    year = '2023'  # Latest
+    year = '2023'
     possible = {}
     for branch, colleges in cutoffs[year].items():
+        ranked_colleges = []
         for college, cutoff in colleges.items():
             if rank <= cutoff:
-                if branch not in possible:
-                    possible[branch] = []
-                possible[branch].append(college)
+                status = 'Likely'
+            elif rank <= cutoff + 3000:
+                status = 'Borderline'
+            else:
+                continue
+            ranked_colleges.append({
+                'college': college,
+                'cutoff': cutoff,
+                'status': status,
+                'distance': abs(rank - cutoff)
+            })
+        ranked_colleges.sort(key=lambda item: (item['distance'], item['cutoff']))
+        if ranked_colleges:
+            possible[branch] = ranked_colleges[:5]
     return possible
 
 
@@ -288,9 +431,10 @@ def calculate_scholarship(category, income, gender):
             details = 'Eligible for fee reimbursement with additional support for female students.'
     return {'eligible': eligible, 'details': details}
 
+
 @app.route('/recommend', methods=['POST'])
 def recommend():
-    data = request.json
+    data = request.json or {}
     interests = data.get('interests', [])
     recs = []
     for interest in interests:
@@ -298,14 +442,13 @@ def recommend():
             recs.extend(recommendations[interest])
     return jsonify({'recommendations': list(set(recs))})
 
+
 @app.route('/scholarship', methods=['POST'])
 def scholarship():
-    data = request.json
+    data = request.json or {}
     category = data.get('category')
     income = data.get('income')
     gender = data.get('gender')
-    # Telangana EAMCET: Fee reimbursement for SC/ST/OBC with family income < 2 lakhs
-    # Additional benefits for girls
     eligible = False
     if income and income < 200000:
         if category in ['SC', 'ST']:
@@ -313,12 +456,18 @@ def scholarship():
         elif category == 'BC' and income < 150000:
             eligible = True
         elif gender == 'Female' and income < 200000:
-            eligible = True  # Girls get additional benefits
+            eligible = True
     return jsonify({'eligible': eligible, 'details': 'Fee reimbursement available for eligible categories with income criteria'})
+
 
 @app.route('/pdfs/<filename>')
 def get_pdf(filename):
-    return send_from_directory('../pdfs', filename)
+    safe_name = secure_filename(filename)
+    pdf_path = PDF_DIR / safe_name
+    if not pdf_path.exists() or not pdf_path.is_file():
+        return jsonify({'error': 'PDF not found'}), 404
+    return send_from_directory(str(PDF_DIR), safe_name, as_attachment=False)
+
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0', port=5000)

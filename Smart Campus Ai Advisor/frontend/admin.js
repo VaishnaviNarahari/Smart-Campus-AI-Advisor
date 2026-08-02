@@ -38,6 +38,7 @@ uploadForm.addEventListener('submit', async (e) => {
             fileInput.value = '';
             loadDataOverview();
             loadPdfOverview();
+            loadAnalytics();
         } else {
             uploadMessage.textContent = data.message || 'Upload failed';
             uploadMessage.style.color = 'red';
@@ -53,7 +54,6 @@ logoutBtn.addEventListener('click', () => {
 });
 
 async function loadDataOverview() {
-    // Load current data summaries
     const responses = await Promise.all([
         fetch('/datasets/academic_data.json').then(r => r.json()),
         fetch('/datasets/eamcet_cutoffs.json').then(r => r.json()),
@@ -61,32 +61,30 @@ async function loadDataOverview() {
     ]);
     const [academic, cutoffs, recs] = responses;
     document.getElementById('data-overview').innerHTML = `
-        <h3>Academic Data</h3>
-        <p>Subjects: ${Object.keys(academic.subjects).length}</p>
-        <h3>EAMCET Cutoffs</h3>
-        <p>Years: ${Object.keys(cutoffs).length}, Branches: ${Object.keys(cutoffs['2023']).length}</p>
-        <h3>Branch Recommendations</h3>
-        <p>Interests: ${Object.keys(recs).length}</p>
+        <div class="result-card">
+            <h3>Academic data</h3>
+            <p>Subjects: ${Object.keys(academic.subjects || {}).length}</p>
+        </div>
+        <div class="result-card">
+            <h3>EAMCET cutoffs</h3>
+            <p>Years: ${Object.keys(cutoffs || {}).length}, Branches: ${Object.keys(cutoffs['2023'] || {}).length}</p>
+        </div>
+        <div class="result-card">
+            <h3>Branch recommendations</h3>
+            <p>Interests: ${Object.keys(recs || {}).length}</p>
+        </div>
     `;
 }
 
 async function loadPdfOverview() {
     const pdfOverview = document.getElementById('pdf-overview');
-
     try {
         const response = await fetch('/pdf-list');
         const data = await response.json();
-
-        if (!response.ok) {
-            pdfOverview.innerHTML = '<p>Unable to load PDFs right now.</p>';
-            return;
-        }
-
         if (!data.pdfs || data.pdfs.length === 0) {
             pdfOverview.innerHTML = '<p>No PDF files uploaded yet.</p>';
             return;
         }
-
         pdfOverview.innerHTML = `
             <ul class="pdf-list">
                 ${data.pdfs.map(pdf => `<li><a href="/pdfs/${encodeURIComponent(pdf)}" target="_blank">${pdf}</a></li>`).join('')}
@@ -97,5 +95,16 @@ async function loadPdfOverview() {
     }
 }
 
+async function loadAnalytics() {
+    try {
+        const response = await fetch('/knowledge-base');
+        const data = await response.json();
+        document.getElementById('analytics-pdfs').textContent = `${data.summary.pdfCount} PDFs available`;
+    } catch (error) {
+        document.getElementById('analytics-pdfs').textContent = '0 PDFs available';
+    }
+}
+
 loadDataOverview();
 loadPdfOverview();
+loadAnalytics();

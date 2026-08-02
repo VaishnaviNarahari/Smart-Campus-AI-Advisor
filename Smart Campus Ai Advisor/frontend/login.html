@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Campus AI Assistant - Login</title>
+    <title>Smart Campus AI Advisor - Login</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="login-container">
-        <h1>Smart Campus AI Assistant</h1>
-        <p>Login to access the system</p>
+        <h1>Smart Campus AI Advisor</h1>
+        <p>Sign in for existing users or create a new student account.</p>
         <form id="login-form">
             <input type="text" id="username" placeholder="Username" required>
             <input type="password" id="password" placeholder="Password" required>
-            <button type="submit">Login</button>
+            <select id="role" style="display:none; margin-bottom: 12px; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db; width: 100%;">
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+            </select>
+            <button type="submit">Sign In</button>
         </form>
+        <button id="toggle-mode" class="secondary-btn">Create new account</button>
         <p id="message"></p>
     </div>
     <script src="login.js"></script>

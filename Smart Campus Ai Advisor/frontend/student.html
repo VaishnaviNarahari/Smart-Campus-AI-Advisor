@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Campus AI Assistant</title>
+    <title>Smart Campus AI Advisor</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
-        <h1>Smart Campus AI Assistant</h1>
+        <div>
+            <h1>Smart Campus AI Advisor</h1>
+            <p>Campus intelligence for academics, admissions, and branch planning.</p>
+        </div>
         <button id="logout-btn">Logout</button>
     </header>
 
@@ -20,33 +23,60 @@
     </nav>
 
     <div id="dashboard" class="tab-content active">
-        <h2>Welcome to Smart Campus AI Assistant</h2>
-        <p>Your AI-powered guide for EAMCET college admissions and academic assistance.</p>
+        <section class="hero-card">
+            <h2>Welcome back</h2>
+            <p>Your AI-powered campus guide helps you find timetables, study material, college suggestions, and branch insights in one place.</p>
+            <div class="hero-actions">
+                <button class="secondary-btn" data-target="academic">Ask the assistant</button>
+                <button class="secondary-btn" data-target="eamcet">Check college fit</button>
+            </div>
+        </section>
+
         <div class="stats">
             <div class="stat-card">
-                <h3>EAMCET Colleges</h3>
-                <p>5+ top colleges</p>
+                <h3>8+ Branches</h3>
+                <p>Support for CSE, AIML, IT, ECE, EEE, Mechanical, Civil, and Chemical.</p>
             </div>
             <div class="stat-card">
-                <h3>Engineering Branches</h3>
-                <p>5 branches</p>
+                <h3>Timetable & Notes</h3>
+                <p>Ask by branch and year to get schedules, resources, and downloadable PDFs.</p>
             </div>
             <div class="stat-card">
-                <h3>Academic Resources</h3>
-                <p>Timetables & Notes</p>
+                <h3>Cutoff-driven Predictions</h3>
+                <p>College recommendations are ranked using historic cutoff patterns.</p>
+            </div>
+        </div>
+
+        <div class="panel-grid">
+            <div class="panel-card">
+                <h3>Popular prompts</h3>
+                <ul>
+                    <li>“CSE 2nd year timetable”</li>
+                    <li>“ECE syllabus”</li>
+                    <li>“Notes for Mechanical”</li>
+                    <li>“Predict colleges for rank 18000”</li>
+                </ul>
+            </div>
+            <div class="panel-card">
+                <h3>Knowledge base</h3>
+                <div id="dashboard-knowledge"></div>
             </div>
         </div>
     </div>
 
     <div id="academic" class="tab-content">
         <h2>Academic Assistant</h2>
+        <p class="helper-text">Ask for syllabi, notes, timetable, PDF resources, or exam guidance.</p>
         <div id="chat-area"></div>
-        <input type="text" id="chat-input" placeholder="Ask academic questions or 'CSE 2nd year timetable'...">
-        <button id="send-btn">Send</button>
+        <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Try: 'CSE 2nd year timetable' or 'notes for ECE'...">
+            <button id="send-btn">Send</button>
+        </div>
     </div>
 
     <div id="eamcet" class="tab-content">
         <h2>EAMCET Predictor</h2>
+        <p class="helper-text">Enter your rank and profile details to receive branch and college suggestions.</p>
         <form id="rank-form">
             <label>EAMCET Rank: <input type="number" id="rank-input" required></label>
             <label>Age: <input type="number" id="age-input" required min="15" max="30"></label>
@@ -73,6 +103,7 @@
 
     <div id="branch" class="tab-content">
         <h2>Branch Recommender</h2>
+        <p class="helper-text">Mention your interests to get a branch suggestion tailored to your strengths.</p>
         <form id="interest-form">
             <label>Interests (comma-separated): <input type="text" id="interests-input" placeholder="e.g., coding, electronics" required></label>
             <button type="submit">Get Recommendations</button>

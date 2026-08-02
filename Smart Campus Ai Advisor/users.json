@@ -1,0 +1,22 @@
+{
+  "vaish": {
+    "password": "134567",
+    "role": "student"
+  },
+  "admin": {
+    "password": "145",
+    "role": "student"
+  },
+  "demo_user": {
+    "password": "demo123",
+    "role": "student"
+  },
+  "newadmin": {
+    "password": "pass123",
+    "role": "admin"
+  },
+  "24wh1a05ar@bvrithyderabad.edu.in": {
+    "password": "vgbh",
+    "role": "admin"
+  }
+}
